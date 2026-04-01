@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Loading...</title>
+</head>
+
+<body style="margin:0;background:black;color:lime;font-family:monospace;text-align:center;overflow:hidden;">
+
+<h1 id="text" style="margin-top:20%;">Initializing...</h1>
+
+<audio id="sound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<script>
+let steps = [
+    "Connecting to dark server...",
+    "Accessing private data...",
+    "Hacking camera...",
+    "Injecting virus...",
+    "System takeover initiated..."
+];
+
+let i = 0;
+
+function nextStep() {
+    if (i < steps.length) {
+        document.getElementById("text").innerHTML = steps[i];
+        i++;
+        setTimeout(nextStep, 1200);
+    } else {
+        showTap();
+    }
+}
+
+function showTap() {
+    document.body.innerHTML = `
+        <h1 style="color:white;margin-top:20%;">Tap to Continue</h1>
+        <p style="color:gray;">Grant system permission...</p>
+    `;
+    document.body.onclick = startHack;
+}
+
+function startHack() {
+    let sound = document.getElementById("sound");
+    sound.play();
+
+    document.body.innerHTML = "<h1 id='hack'>SYSTEM BREACHED</h1>";
+
+    // Flash effect
+    setInterval(() => {
+        document.body.style.background =
+        document.body.style.background === "black" ? "red" : "black";
+    }, 120);
+
+    // Random glitch text
+    setInterval(() => {
+        document.getElementById("hack").innerHTML =
+        "ERROR " + Math.floor(Math.random()*9999);
+    }, 200);
+
+    // Countdown
+    let count = 5;
+    let timer = setInterval(() => {
+        document.getElementById("hack").innerHTML =
+        "Deleting data in " + count + "...";
+        count--;
+
+        if (count < 0) {
+            clearInterval(timer);
+            finalPrank();
+        }
+    }, 1000);
+}
+
+function finalPrank() {
+    document.body.innerHTML =
+    "<h1 style='color:white;font-size:50px;margin-top:20%;'>APRIL FOOL DUMBIES 😂🤡</h1>";
+}
+
+setTimeout(nextStep, 1500);
+</script>
+
+</body>
+</html>
